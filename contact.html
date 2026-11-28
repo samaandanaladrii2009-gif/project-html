@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="er" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <title>التواصل معي </title>
+</head>
+<script>
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('success');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    success.classList.add('d-none');
+    form.classList.add('was-validated');
+    if (!form.checkValidity()) return;
+
+    // هنا يتم إرسال البيانات لخادم أو خدمة (مثل Formspree) عند الحاجة
+    success.classList.remove('d-none');
+    form.reset();
+    form.classList.remove('was-validated');
+  });
+</script>
+<style>
+    :root { --brand: #0b57a8; }
+    .page {
+      max-width: 1000px; margin: 32px auto; background: #f7f8fa;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+    }
+     @media (max-width: 767px) { .page { margin: 0; border-radius: 0; } }
+</style>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <a class="navbar-brand" href="index.html">سما </a>
+                <div class="collapse navbar-collapse" id="navbarTogglerDemo03" style="margin-left: 550px;">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html#home">الرئسيه </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html#about">نبذه عني</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="projects.html">مشاريعي </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="contact.html">تواصل معي </a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+     <main class="form-wrap">
+    <h1 class="h2 fw-bold text-center">تواصل معنا</h1>
+    <p class="text-center text-muted mb-4">يسعدنا سماع ملاحظاتكم. يرجى ملء النموذج أدناه.</p>
+
+    <div id="success" class="alert alert-success d-none" role="alert">
+      تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا.
+    </div>
+
+    <form id="contactForm" novalidate>
+
+      <div class="mb-3">
+        <label for="name" class="form-label">الاسم الكامل</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+          <input type="text" class="form-control" id="name" placeholder="الاسم الثلاثي" required minlength="3">
+          <div class="invalid-feedback">اكتبي اسمك الكامل.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">البريد الإلكتروني</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="email" placeholder="example@domain.com" dir="ltr" required>
+          <div class="invalid-feedback">اكتبي بريداً إلكترونياً صحيحاً.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="reason" class="form-label">سبب التواصل</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text"><i class="bi bi-tag-fill"></i></span>
+          <select class="form-select" id="reason" required>
+            <option value="" disabled selected>اختاري سبب التواصل</option>
+            <option>استفسار عام</option>
+            <option>طلب خدمة</option>
+            <option>ملاحظات</option>
+            <option>أخرى</option>
+          </select>
+          <div class="invalid-feedback">اختار سبب التواصل.</div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <div class="mb-4">
+        <label for="message" class="form-label">الرسالة</label>
+        <textarea class="form-control" id="message" rows="4" placeholder="اكتب رسالتك هنا..." required minlength="10"></textarea>
+        <div class="invalid-feedback">اكتبي رسالة لا تقل عن 10 أحرف.</div>
+      </div>
+
+      <button type="submit" class="btn btn-send w-100">
+        <i class="bi bi-arrow-left ms-1"></i> إرسال الرسالة
+      </button>
+    </form>
+  </main>
+
+  <footer class="foot">© 2026 تصميم علي، جميع الحقوق محفوظة.</footer>
+</div>
+</body>
+
+</html>
